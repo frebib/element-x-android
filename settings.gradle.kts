@@ -188,7 +188,6 @@ abstract class ProjectsValueSource : ValueSource<List<String>, ProjectsValueSour
 private fun includeProjects(projectPaths: List<String>) {
     projectPaths.forEach { projectPath ->
         include(projectPath)
-        logger.info("Included project: $projectPath")
     }
 }
 
