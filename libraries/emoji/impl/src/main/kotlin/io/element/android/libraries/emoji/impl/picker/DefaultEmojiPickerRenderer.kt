@@ -23,6 +23,7 @@ class DefaultEmojiPickerRenderer : EmojiPickerRenderer {
         state: EmojiPickerState,
         onSelectEmoji: (Emoji) -> Unit,
         selectedEmojis: ImmutableSet<String>,
+        skinTone: String?,
         modifier: Modifier,
         onBackspace: (() -> Unit)?,
         onSelectReaction: ((String)->Unit)?,
@@ -35,6 +36,7 @@ class DefaultEmojiPickerRenderer : EmojiPickerRenderer {
                 selectedEmojis = selectedEmojis,
                 contentDescription = contentDescription,
                 onSelectReaction = onSelectReaction,
+                skinTone = skinTone,
                 modifier = modifier,
                 onBackspace = onBackspace,
             )

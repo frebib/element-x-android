@@ -95,6 +95,9 @@ class PreferencesRootPresenter(
         val theme = remember(isBlackThemeAllowed) {
             appPreferencesStore.getThemeFlow().mapToTheme(isBlackThemeAllowed)
         }.collectAsState(initial = Theme.System)
+        val skinTone = remember {
+            appPreferencesStore.getSkinTone()
+        }.collectAsState(initial = null)
 
         val messageTextSize by remember {
             appPreferencesStore.getMessageTextSizeFlow()
@@ -133,6 +136,12 @@ class PreferencesRootPresenter(
             }.toImmutableList()
         }
 
+        val skinToneOption by remember {
+            derivedStateOf {
+                SkinToneOption.fromUnicode(skinTone.value)
+            }
+        }
+
         val snackbarMessage by snackbarDispatcher.collectSnackbarMessageAsState()
         val hasAnalyticsProviders = remember { analyticsService.getAvailableAnalyticsProviders().isNotEmpty() }
 
@@ -158,6 +167,9 @@ class PreferencesRootPresenter(
                         ThemeOption.Light -> appPreferencesStore.setTheme(Theme.Light.name)
                     }
                 }
+                is PreferencesRootEvent.SetSkinTone -> sessionCoroutineScope.launch {
+                    appPreferencesStore.setSkinTone(event.skinTone.unicode)
+                }
             }
         }
 
@@ -167,6 +179,7 @@ class PreferencesRootPresenter(
             preferencesAccountState = preferencesAccountState,
             theme = themeOption,
             messageTextSize = messageTextSize,
+            skinTone = skinToneOption,
             availableThemeOptions = availableThemeOptions,
             version = remember { versionFormatter.get() },
             isMultiAccountEnabled = isMultiAccountEnabled,

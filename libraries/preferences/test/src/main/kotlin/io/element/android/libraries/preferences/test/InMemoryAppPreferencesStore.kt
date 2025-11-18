@@ -28,6 +28,7 @@ class InMemoryAppPreferencesStore(
     timelineMediaPreviewValue: MediaPreviewValue? = null,
     theme: String? = null,
     messageTextSize: Int = MessageTextSize.DEFAULT,
+    skinTone: String? = null,
     liveLocationMinimumDistanceUpdate: Int = 10,
     logLevel: LogLevel = LogLevel.INFO,
     traceLogPacks: Set<TraceLogPack> = emptySet(),
@@ -44,6 +45,7 @@ class InMemoryAppPreferencesStore(
     private val customElementCallBaseUrl = MutableStateFlow(customElementCallBaseUrl)
     private val theme = MutableStateFlow(theme)
     private val messageTextSize = MutableStateFlow(messageTextSize)
+    private val skinTone = MutableStateFlow(skinTone)
     private val liveLocationMinimumDistanceUpdate = MutableStateFlow(liveLocationMinimumDistanceUpdate)
     private val logLevel = MutableStateFlow(logLevel)
     private val tracingLogPacks = MutableStateFlow(traceLogPacks)
@@ -95,6 +97,14 @@ class InMemoryAppPreferencesStore(
 
     override fun getMessageTextSizeFlow(): Flow<Int> {
         return messageTextSize
+    }
+
+    override suspend fun setSkinTone(skintone: String?) {
+        this.skintone.value = skintone
+    }
+
+    override fun getSkinTone(): Flow<String?> {
+        return skintone
     }
 
     override suspend fun setLiveLocationMinimumDistanceInMetersUpdate(value: Int) {

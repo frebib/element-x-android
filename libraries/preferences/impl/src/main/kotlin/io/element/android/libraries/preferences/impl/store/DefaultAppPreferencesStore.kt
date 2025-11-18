@@ -34,6 +34,7 @@ private val developerModeKey = booleanPreferencesKey("developerMode")
 private val customElementCallBaseUrlKey = stringPreferencesKey("elementCallBaseUrl")
 private val themeKey = stringPreferencesKey("theme")
 private val messageTextSizeKey = intPreferencesKey("messageTextSize")
+private val skinToneKey = stringPreferencesKey("skinTone")
 private val hideInviteAvatarsKey = booleanPreferencesKey("hideInviteAvatars")
 private val otherAccountsExpandedKey = booleanPreferencesKey("otherAccountsExpanded")
 private val timelineMediaPreviewValueKey = stringPreferencesKey("timelineMediaPreviewValue")
@@ -110,6 +111,18 @@ class DefaultAppPreferencesStore(
         return store.data.map { prefs ->
             // Coerce on read too, so a value written by another version still lands in a size we can render.
             prefs[messageTextSizeKey]?.coerceIn(MessageTextSize.range) ?: MessageTextSize.DEFAULT
+        }
+    }
+
+    override suspend fun setSkinTone(modifier: String?) {
+        store.edit { prefs ->
+            prefs[skinToneKey] = modifier.orEmpty()
+        }
+    }
+
+    override fun getSkinTone(): Flow<String?> {
+        return store.data.map { prefs ->
+            prefs[skinToneKey]?.ifEmpty { null }
         }
     }
 
