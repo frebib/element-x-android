@@ -22,6 +22,7 @@ import io.element.android.libraries.matrix.api.timeline.item.event.LiveLocationC
 import io.element.android.libraries.matrix.api.timeline.item.event.MessageContent
 import io.element.android.libraries.matrix.api.timeline.item.event.PollContent
 import io.element.android.libraries.matrix.api.timeline.item.event.ProfileChangeContent
+import io.element.android.libraries.matrix.api.timeline.item.event.MessageTypeWithAttachment
 import io.element.android.libraries.matrix.api.timeline.item.event.ProfileDetails
 import io.element.android.libraries.matrix.api.timeline.item.event.RedactedContent
 import io.element.android.libraries.matrix.api.timeline.item.event.RoomMembershipContent
@@ -69,7 +70,11 @@ fun InReplyTo.map(
         textContent = when (content) {
             is MessageContent -> {
                 val messageContent = content as MessageContent
-                (messageContent.type as? TextMessageType)?.toPlainText(permalinkParser = permalinkParser) ?: messageContent.body
+                when (val type = messageContent.type) {
+                    is TextMessageType -> type.toPlainText(permalinkParser = permalinkParser)
+                    is MessageTypeWithAttachment -> type.toPlainText(permalinkParser = permalinkParser, default = messageContent.body)
+                    else -> messageContent.body
+                }
             }
             is StickerContent -> {
                 val stickerContent = content as StickerContent
