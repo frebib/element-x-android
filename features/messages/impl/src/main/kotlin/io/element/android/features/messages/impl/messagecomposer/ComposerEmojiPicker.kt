@@ -104,6 +104,7 @@ internal fun ComposerEmojiPicker(
                 state = sheetState.state,
                 onSelectEmoji = { emoji -> state.eventSink(MessageComposerEvent.InsertEmoji(emoji.unicode)) },
                 selectedEmojis = persistentSetOf(),
+                skinTone = null,
                 modifier = Modifier.fillMaxSize(),
                 onBackspace = { state.eventSink(MessageComposerEvent.DeleteBackward) },
             )

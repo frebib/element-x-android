@@ -112,6 +112,7 @@ private fun rememberSampleTimelineItems(): ImmutableList<TimelineItem> {
     val answer = stringResource(R.string.screen_timeline_sample_answer)
     return remember(sender, recipient, question, answer) {
         persistentListOf(
+            aSampleEvent(senderName = recipient, body = "🍪", isMine = true),
             aSampleEvent(
                 senderName = sender,
                 body = answer,
@@ -130,6 +131,7 @@ private fun rememberSampleTimelineItems(): ImmutableList<TimelineItem> {
 private fun aSampleRoomInfo() = TimelineRoomInfo(
     currentUserId = SAMPLE_CURRENT_USER_ID,
     isDm = false,
+    isPublic = false,
     renderReadReceipts = false,
     name = null,
     userHasPermissionToSendMessage = false,

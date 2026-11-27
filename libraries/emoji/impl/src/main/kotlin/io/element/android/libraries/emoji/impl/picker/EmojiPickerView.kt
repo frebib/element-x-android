@@ -319,6 +319,7 @@ internal fun EmojiPickerViewWithBackspacePreview(@PreviewParameter(
         state = state,
         onSelectEmoji = {},
         selectedEmojis = persistentSetOf(),
+        skinTone = null,
         modifier = Modifier
             .fillMaxWidth()
             .height(300.dp),
